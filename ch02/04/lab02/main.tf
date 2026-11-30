@@ -29,15 +29,15 @@ resource "aws_security_group" "instance" {
   ingress {
     from_port   = local.instance.allow_access.port
     to_port     = local.instance.allow_access.port
-    protocol    = local.instance.allow_access.protocol.tcp
+    protocol    = "tcp" # type = string 모든 프로토콜
     cidr_blocks = local.instance.allow_access.cidr_blocks
   }
 
   egress {
     from_port   = 0
     to_port     = 0
-    protocol    = local.instance.allow_access.protocol.ssh
-    cidr_blocks = local.instance.allow_access.cidr_blocks
+    protocol    = "-1" # type = string 모든 프로토콜
+    cidr_blocks = ["0.0.0.0/0"]
   }
 
   tags = {

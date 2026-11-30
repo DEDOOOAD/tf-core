@@ -29,18 +29,9 @@ locals {
     ami                         = "ami-0ada8527e6dc686a3"
     type                        = "t3.small"
     associate_public_ip_address = true
-
     allow_access = {
       port        = 80
       cidr_blocks = ["0.0.0.0/0"]
-
-      protocol = {
-        all = -"-1"
-        tcp = "tcp"
-        ssh = "ssh"
-      }
     }
   }
-
-
 }
