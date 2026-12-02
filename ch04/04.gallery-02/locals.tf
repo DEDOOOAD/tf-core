@@ -29,7 +29,7 @@ locals {
 
     user_data_base64 = base64encode(templatefile("templates/user_data.sh.tpl", {
       profile     = "dev"
-      server_port = 8080
+      server_port = var.service_port
     }))
 
     allow_access = {
