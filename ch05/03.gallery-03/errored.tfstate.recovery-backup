@@ -1,0 +1,2126 @@
+{
+  "version": 4,
+  "terraform_version": "1.17.2",
+  "serial": 13,
+  "lineage": "f38f1bc1-6d1c-a83f-712e-9b30fe3c9f52",
+  "outputs": {
+    "module": {
+      "value": {
+        "network": {
+          "subnet": {
+            "private-a": {
+              "cidr_block": "10.0.101.0/24",
+              "id": "subnet-072012200e6b563bf"
+            },
+            "private-b": {
+              "cidr_block": "10.0.102.0/24",
+              "id": "subnet-0b2dccb29533dcb6e"
+            },
+            "private-c": {
+              "cidr_block": "10.0.103.0/24",
+              "id": "subnet-004d380127522585e"
+            },
+            "private-d": {
+              "cidr_block": "10.0.104.0/24",
+              "id": "subnet-0c45c2db6bc322ddf"
+            },
+            "public-a": {
+              "cidr_block": "10.0.1.0/24",
+              "id": "subnet-095b5ce2d0242458a"
+            },
+            "public-b": {
+              "cidr_block": "10.0.2.0/24",
+              "id": "subnet-0b1466d9dac663e24"
+            }
+          },
+          "vpc": {
+            "id": "vpc-0658fa17db177cbe7"
+          }
+        },
+        "platform": {
+          "db": {
+            "address": "tf-core-tfstate-db-app.czi8usg2knvo.ap-northeast-2.rds.amazonaws.com",
+            "db_name": "gallery",
+            "port": 3306,
+            "username": "gallery"
+          },
+          "lb": {
+            "dns_name": "tf-core-tfstate-lb-app-1000225545.ap-northeast-2.elb.amazonaws.com",
+            "listener": {
+              "port": 80,
+              "protocol": "HTTP"
+            },
+            "security_group_id": "sg-09037d8198d64ee08",
+            "target_group_arn": "arn:aws:elasticloadbalancing:ap-northeast-2:057637912366:targetgroup/tf-core-tfstate-tg-app/700fc6e1641d3568"
+          },
+          "s3bucket": {
+            "bucket": "tf-core-tfstate-bespin-kdt12",
+            "policy_arn": "arn:aws:iam::057637912366:policy/tf-core-tfstate-iampolicy-s3bucket-readwrite"
+          }
+        },
+        "workload": {
+          "asg": {
+            "app": {
+              "arn": "arn:aws:autoscaling:ap-northeast-2:057637912366:autoScalingGroup:f690a007-0869-4041-8134-8cb0578b18d8:autoScalingGroupName/tf-core-tfstate-asg-app",
+              "deploy_version": "1.0.0",
+              "id": "tf-core-tfstate-asg-app"
+            }
+          },
+          "iam_instance_profile": "tf-core-tfstate-iamprofile-instance",
+          "lt": {
+            "app": {
+              "arn": "arn:aws:ec2:ap-northeast-2:057637912366:launch-template/lt-0d6d260372b3fca17",
+              "id": "lt-0d6d260372b3fca17"
+            }
+          }
+        }
+      },
+      "type": [
+        "object",
+        {
+          "network": [
+            "object",
+            {
+              "subnet": [
+                "object",
+                {
+                  "private-a": [
+                    "object",
+                    {
+                      "cidr_block": "string",
+                      "id": "string"
+                    }
+                  ],
+                  "private-b": [
+                    "object",
+                    {
+                      "cidr_block": "string",
+                      "id": "string"
+                    }
+                  ],
+                  "private-c": [
+                    "object",
+                    {
+                      "cidr_block": "string",
+                      "id": "string"
+                    }
+                  ],
+                  "private-d": [
+                    "object",
+                    {
+                      "cidr_block": "string",
+                      "id": "string"
+                    }
+                  ],
+                  "public-a": [
+                    "object",
+                    {
+                      "cidr_block": "string",
+                      "id": "string"
+                    }
+                  ],
+                  "public-b": [
+                    "object",
+                    {
+                      "cidr_block": "string",
+                      "id": "string"
+                    }
+                  ]
+                }
+              ],
+              "vpc": [
+                "object",
+                {
+                  "id": "string"
+                }
+              ]
+            }
+          ],
+          "platform": [
+            "object",
+            {
+              "db": [
+                "object",
+                {
+                  "address": "string",
+                  "db_name": "string",
+                  "port": "number",
+                  "username": "string"
+                }
+              ],
+              "lb": [
+                "object",
+                {
+                  "dns_name": "string",
+                  "listener": [
+                    "object",
+                    {
+                      "port": "number",
+                      "protocol": "string"
+                    }
+                  ],
+                  "security_group_id": "string",
+                  "target_group_arn": "string"
+                }
+              ],
+              "s3bucket": [
+                "object",
+                {
+                  "bucket": "string",
+                  "policy_arn": "string"
+                }
+              ]
+            }
+          ],
+          "workload": [
+            "object",
+            {
+              "asg": [
+                "object",
+                {
+                  "app": [
+                    "object",
+                    {
+                      "arn": "string",
+                      "deploy_version": "string",
+                      "id": "string"
+                    }
+                  ]
+                }
+              ],
+              "iam_instance_profile": "string",
+              "lt": [
+                "object",
+                {
+                  "app": [
+                    "object",
+                    {
+                      "arn": "string",
+                      "id": "string"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "resources": [
+    {
+      "module": "module.network",
+      "mode": "managed",
+      "type": "aws_eip",
+      "name": "this",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "address": null,
+            "allocation_id": "eipalloc-0dd10aaf7cf267900",
+            "arn": "arn:aws:ec2:ap-northeast-2:057637912366:elastic-ip/eipalloc-0dd10aaf7cf267900",
+            "associate_with_private_ip": null,
+            "association_id": "eipassoc-01c0ca742372cb3cf",
+            "carrier_ip": "",
+            "customer_owned_ip": "",
+            "customer_owned_ipv4_pool": "",
+            "domain": "vpc",
+            "id": "eipalloc-0dd10aaf7cf267900",
+            "instance": "",
+            "ipam_pool_id": "",
+            "network_border_group": "ap-northeast-2",
+            "network_interface": "eni-0aa59df3c24eb5a71",
+            "private_dns": "ip-10-0-1-44.ap-northeast-2.compute.internal",
+            "private_ip": "10.0.1.44",
+            "ptr_record": "",
+            "public_dns": "ec2-3-38-239-27.ap-northeast-2.compute.amazonaws.com",
+            "public_ip": "3.38.239.27",
+            "public_ipv4_pool": "amazon",
+            "region": "ap-northeast-2",
+            "tags": {
+              "Name": "tf-core-gallery-eip-main"
+            },
+            "tags_all": {
+              "ManagedBy": "Terraform",
+              "Name": "tf-core-gallery-eip-main",
+              "Organization": "tf-core",
+              "Project": "gallery"
+            },
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "057637912366",
+            "id": "eipalloc-0dd10aaf7cf267900",
+            "region": "ap-northeast-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiZGVsZXRlIjoxODAwMDAwMDAwMDAsInJlYWQiOjkwMDAwMDAwMDAwMCwidXBkYXRlIjozMDAwMDAwMDAwMDB9fQ=="
+        }
+      ]
+    },
+    {
+      "module": "module.network",
+      "mode": "managed",
+      "type": "aws_internet_gateway",
+      "name": "this",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:ec2:ap-northeast-2:057637912366:internet-gateway/igw-01b660a1ed4af296c",
+            "id": "igw-01b660a1ed4af296c",
+            "owner_id": "057637912366",
+            "region": "ap-northeast-2",
+            "tags": {
+              "Name": "tf-core-tfstate-igw",
+              "Project": "tfstate"
+            },
+            "tags_all": {
+              "ManagedBy": "Terraform",
+              "Name": "tf-core-tfstate-igw",
+              "Organization": "tf-core",
+              "Project": "tfstate"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-0658fa17db177cbe7"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "057637912366",
+            "id": "igw-01b660a1ed4af296c",
+            "region": "ap-northeast-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxMjAwMDAwMDAwMDAwLCJkZWxldGUiOjEyMDAwMDAwMDAwMDAsInVwZGF0ZSI6MTIwMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "module.network.aws_vpc.this"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.network",
+      "mode": "managed",
+      "type": "aws_nat_gateway",
+      "name": "this",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "allocation_id": "eipalloc-0dd10aaf7cf267900",
+            "association_id": "eipassoc-01c0ca742372cb3cf",
+            "auto_provision_zones": null,
+            "auto_scaling_ips": null,
+            "availability_mode": "zonal",
+            "availability_zone_address": [],
+            "connectivity_type": "public",
+            "id": "nat-0c0a26eaee4fc7477",
+            "network_interface_id": "eni-0aa59df3c24eb5a71",
+            "private_ip": "10.0.1.44",
+            "public_ip": "3.38.239.27",
+            "region": "ap-northeast-2",
+            "regional_nat_gateway_address": [],
+            "regional_nat_gateway_auto_mode": null,
+            "route_table_id": null,
+            "secondary_allocation_ids": [],
+            "secondary_private_ip_address_count": 0,
+            "secondary_private_ip_addresses": [],
+            "subnet_id": "subnet-095b5ce2d0242458a",
+            "tags": {
+              "Name": "tf-core-tfstate-natgw-main",
+              "Project": "tfstate"
+            },
+            "tags_all": {
+              "ManagedBy": "Terraform",
+              "Name": "tf-core-tfstate-natgw-main",
+              "Organization": "tf-core",
+              "Project": "tfstate"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-0658fa17db177cbe7"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "057637912366",
+            "id": "nat-0c0a26eaee4fc7477",
+            "region": "ap-northeast-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6MTgwMDAwMDAwMDAwMCwidXBkYXRlIjo2MDAwMDAwMDAwMDB9fQ==",
+          "dependencies": [
+            "module.network.aws_eip.this",
+            "module.network.aws_subnet.public_0",
+            "module.network.aws_vpc.this"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.network",
+      "mode": "managed",
+      "type": "aws_route_table",
+      "name": "private_0",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:ec2:ap-northeast-2:057637912366:route-table/rtb-08495aed28d287c98",
+            "id": "rtb-08495aed28d287c98",
+            "owner_id": "057637912366",
+            "propagating_vgws": [],
+            "region": "ap-northeast-2",
+            "route": [
+              {
+                "carrier_gateway_id": "",
+                "cidr_block": "0.0.0.0/0",
+                "core_network_arn": "",
+                "destination_prefix_list_id": "",
+                "egress_only_gateway_id": "",
+                "gateway_id": "",
+                "ipv6_cidr_block": "",
+                "local_gateway_id": "",
+                "nat_gateway_id": "nat-0c0a26eaee4fc7477",
+                "network_interface_id": "",
+                "odb_network_arn": "",
+                "transit_gateway_id": "",
+                "vpc_endpoint_id": "",
+                "vpc_peering_connection_id": ""
+              }
+            ],
+            "tags": {
+              "Name": "tf-core-tfstate-rtb-private-a",
+              "Project": "tfstate"
+            },
+            "tags_all": {
+              "ManagedBy": "Terraform",
+              "Name": "tf-core-tfstate-rtb-private-a",
+              "Organization": "tf-core",
+              "Project": "tfstate"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-0658fa17db177cbe7"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "057637912366",
+            "id": "rtb-08495aed28d287c98",
+            "region": "ap-northeast-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "module.network.aws_eip.this",
+            "module.network.aws_nat_gateway.this",
+            "module.network.aws_subnet.public_0",
+            "module.network.aws_vpc.this"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.network",
+      "mode": "managed",
+      "type": "aws_route_table",
+      "name": "private_1",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:ec2:ap-northeast-2:057637912366:route-table/rtb-009161d73642c8e64",
+            "id": "rtb-009161d73642c8e64",
+            "owner_id": "057637912366",
+            "propagating_vgws": [],
+            "region": "ap-northeast-2",
+            "route": [
+              {
+                "carrier_gateway_id": "",
+                "cidr_block": "0.0.0.0/0",
+                "core_network_arn": "",
+                "destination_prefix_list_id": "",
+                "egress_only_gateway_id": "",
+                "gateway_id": "",
+                "ipv6_cidr_block": "",
+                "local_gateway_id": "",
+                "nat_gateway_id": "nat-0c0a26eaee4fc7477",
+                "network_interface_id": "",
+                "odb_network_arn": "",
+                "transit_gateway_id": "",
+                "vpc_endpoint_id": "",
+                "vpc_peering_connection_id": ""
+              }
+            ],
+            "tags": {
+              "Name": "tf-core-tfstate-rtb-private-b",
+              "Project": "tfstate"
+            },
+            "tags_all": {
+              "ManagedBy": "Terraform",
+              "Name": "tf-core-tfstate-rtb-private-b",
+              "Organization": "tf-core",
+              "Project": "tfstate"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-0658fa17db177cbe7"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "057637912366",
+            "id": "rtb-009161d73642c8e64",
+            "region": "ap-northeast-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "module.network.aws_eip.this",
+            "module.network.aws_nat_gateway.this",
+            "module.network.aws_subnet.public_0",
+            "module.network.aws_vpc.this"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.network",
+      "mode": "managed",
+      "type": "aws_route_table",
+      "name": "private_2",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:ec2:ap-northeast-2:057637912366:route-table/rtb-0593bd9debf3e46b7",
+            "id": "rtb-0593bd9debf3e46b7",
+            "owner_id": "057637912366",
+            "propagating_vgws": [],
+            "region": "ap-northeast-2",
+            "route": [],
+            "tags": {
+              "Name": "tf-core-tfstate-rtb-private-c",
+              "Project": "tfstate"
+            },
+            "tags_all": {
+              "ManagedBy": "Terraform",
+              "Name": "tf-core-tfstate-rtb-private-c",
+              "Organization": "tf-core",
+              "Project": "tfstate"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-0658fa17db177cbe7"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "057637912366",
+            "id": "rtb-0593bd9debf3e46b7",
+            "region": "ap-northeast-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "module.network.aws_vpc.this"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.network",
+      "mode": "managed",
+      "type": "aws_route_table",
+      "name": "private_3",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:ec2:ap-northeast-2:057637912366:route-table/rtb-03a98c08700d3a7dd",
+            "id": "rtb-03a98c08700d3a7dd",
+            "owner_id": "057637912366",
+            "propagating_vgws": [],
+            "region": "ap-northeast-2",
+            "route": [],
+            "tags": {
+              "Name": "tf-core-tfstate-rtb-private-d",
+              "Project": "tfstate"
+            },
+            "tags_all": {
+              "ManagedBy": "Terraform",
+              "Name": "tf-core-tfstate-rtb-private-d",
+              "Organization": "tf-core",
+              "Project": "tfstate"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-0658fa17db177cbe7"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "057637912366",
+            "id": "rtb-03a98c08700d3a7dd",
+            "region": "ap-northeast-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "module.network.aws_vpc.this"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.network",
+      "mode": "managed",
+      "type": "aws_route_table",
+      "name": "public_0",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:ec2:ap-northeast-2:057637912366:route-table/rtb-027f8e6584c2b761d",
+            "id": "rtb-027f8e6584c2b761d",
+            "owner_id": "057637912366",
+            "propagating_vgws": [],
+            "region": "ap-northeast-2",
+            "route": [
+              {
+                "carrier_gateway_id": "",
+                "cidr_block": "0.0.0.0/0",
+                "core_network_arn": "",
+                "destination_prefix_list_id": "",
+                "egress_only_gateway_id": "",
+                "gateway_id": "igw-01b660a1ed4af296c",
+                "ipv6_cidr_block": "",
+                "local_gateway_id": "",
+                "nat_gateway_id": "",
+                "network_interface_id": "",
+                "odb_network_arn": "",
+                "transit_gateway_id": "",
+                "vpc_endpoint_id": "",
+                "vpc_peering_connection_id": ""
+              }
+            ],
+            "tags": {
+              "Name": "tf-core-tfstate-rtb-public-a",
+              "Project": "tfstate"
+            },
+            "tags_all": {
+              "ManagedBy": "Terraform",
+              "Name": "tf-core-tfstate-rtb-public-a",
+              "Organization": "tf-core",
+              "Project": "tfstate"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-0658fa17db177cbe7"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "057637912366",
+            "id": "rtb-027f8e6584c2b761d",
+            "region": "ap-northeast-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "module.network.aws_internet_gateway.this",
+            "module.network.aws_vpc.this"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.network",
+      "mode": "managed",
+      "type": "aws_route_table",
+      "name": "public_1",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:ec2:ap-northeast-2:057637912366:route-table/rtb-04e68f36bdc3a9703",
+            "id": "rtb-04e68f36bdc3a9703",
+            "owner_id": "057637912366",
+            "propagating_vgws": [],
+            "region": "ap-northeast-2",
+            "route": [
+              {
+                "carrier_gateway_id": "",
+                "cidr_block": "0.0.0.0/0",
+                "core_network_arn": "",
+                "destination_prefix_list_id": "",
+                "egress_only_gateway_id": "",
+                "gateway_id": "igw-01b660a1ed4af296c",
+                "ipv6_cidr_block": "",
+                "local_gateway_id": "",
+                "nat_gateway_id": "",
+                "network_interface_id": "",
+                "odb_network_arn": "",
+                "transit_gateway_id": "",
+                "vpc_endpoint_id": "",
+                "vpc_peering_connection_id": ""
+              }
+            ],
+            "tags": {
+              "Name": "tf-core-tfstate-rtb-public-b",
+              "Project": "tfstate"
+            },
+            "tags_all": {
+              "ManagedBy": "Terraform",
+              "Name": "tf-core-tfstate-rtb-public-b",
+              "Organization": "tf-core",
+              "Project": "tfstate"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-0658fa17db177cbe7"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "057637912366",
+            "id": "rtb-04e68f36bdc3a9703",
+            "region": "ap-northeast-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "module.network.aws_internet_gateway.this",
+            "module.network.aws_vpc.this"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.network",
+      "mode": "managed",
+      "type": "aws_route_table_association",
+      "name": "private_0",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "gateway_id": "",
+            "id": "rtbassoc-0ff01bff1301d7c05",
+            "region": "ap-northeast-2",
+            "route_table_id": "rtb-08495aed28d287c98",
+            "subnet_id": "subnet-072012200e6b563bf",
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "057637912366",
+            "id": "rtbassoc-0ff01bff1301d7c05",
+            "region": "ap-northeast-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "module.network.aws_eip.this",
+            "module.network.aws_nat_gateway.this",
+            "module.network.aws_route_table.private_0",
+            "module.network.aws_subnet.private_0",
+            "module.network.aws_subnet.public_0",
+            "module.network.aws_vpc.this"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.network",
+      "mode": "managed",
+      "type": "aws_route_table_association",
+      "name": "private_1",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "gateway_id": "",
+            "id": "rtbassoc-073176e035fefc9a8",
+            "region": "ap-northeast-2",
+            "route_table_id": "rtb-009161d73642c8e64",
+            "subnet_id": "subnet-0b2dccb29533dcb6e",
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "057637912366",
+            "id": "rtbassoc-073176e035fefc9a8",
+            "region": "ap-northeast-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "module.network.aws_eip.this",
+            "module.network.aws_nat_gateway.this",
+            "module.network.aws_route_table.private_1",
+            "module.network.aws_subnet.private_1",
+            "module.network.aws_subnet.public_0",
+            "module.network.aws_vpc.this"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.network",
+      "mode": "managed",
+      "type": "aws_route_table_association",
+      "name": "private_2",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "gateway_id": "",
+            "id": "rtbassoc-0a399f2f5146d5c90",
+            "region": "ap-northeast-2",
+            "route_table_id": "rtb-0593bd9debf3e46b7",
+            "subnet_id": "subnet-004d380127522585e",
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "057637912366",
+            "id": "rtbassoc-0a399f2f5146d5c90",
+            "region": "ap-northeast-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "module.network.aws_route_table.private_2",
+            "module.network.aws_subnet.private_2",
+            "module.network.aws_vpc.this"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.network",
+      "mode": "managed",
+      "type": "aws_route_table_association",
+      "name": "private_3",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "gateway_id": "",
+            "id": "rtbassoc-0c422f957964341c4",
+            "region": "ap-northeast-2",
+            "route_table_id": "rtb-03a98c08700d3a7dd",
+            "subnet_id": "subnet-0c45c2db6bc322ddf",
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "057637912366",
+            "id": "rtbassoc-0c422f957964341c4",
+            "region": "ap-northeast-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "module.network.aws_route_table.private_3",
+            "module.network.aws_subnet.private_3",
+            "module.network.aws_vpc.this"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.network",
+      "mode": "managed",
+      "type": "aws_route_table_association",
+      "name": "public_0",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "gateway_id": "",
+            "id": "rtbassoc-08ccb4d90c5ff0959",
+            "region": "ap-northeast-2",
+            "route_table_id": "rtb-027f8e6584c2b761d",
+            "subnet_id": "subnet-095b5ce2d0242458a",
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "057637912366",
+            "id": "rtbassoc-08ccb4d90c5ff0959",
+            "region": "ap-northeast-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "module.network.aws_internet_gateway.this",
+            "module.network.aws_route_table.public_0",
+            "module.network.aws_subnet.public_0",
+            "module.network.aws_vpc.this"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.network",
+      "mode": "managed",
+      "type": "aws_route_table_association",
+      "name": "public_1",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "gateway_id": "",
+            "id": "rtbassoc-022234de16d5df7c5",
+            "region": "ap-northeast-2",
+            "route_table_id": "rtb-04e68f36bdc3a9703",
+            "subnet_id": "subnet-0b1466d9dac663e24",
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "057637912366",
+            "id": "rtbassoc-022234de16d5df7c5",
+            "region": "ap-northeast-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "module.network.aws_internet_gateway.this",
+            "module.network.aws_route_table.public_1",
+            "module.network.aws_subnet.public_1",
+            "module.network.aws_vpc.this"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.network",
+      "mode": "managed",
+      "type": "aws_subnet",
+      "name": "private_0",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:ap-northeast-2:057637912366:subnet/subnet-072012200e6b563bf",
+            "assign_ipv6_address_on_creation": false,
+            "availability_zone": "ap-northeast-2a",
+            "availability_zone_id": "apne2-az1",
+            "cidr_block": "10.0.101.0/24",
+            "customer_owned_ipv4_pool": "",
+            "enable_dns64": false,
+            "enable_lni_at_device_index": 0,
+            "enable_resource_name_dns_a_record_on_launch": false,
+            "enable_resource_name_dns_aaaa_record_on_launch": false,
+            "id": "subnet-072012200e6b563bf",
+            "ipv4_ipam_pool_id": null,
+            "ipv4_netmask_length": null,
+            "ipv6_cidr_block": "",
+            "ipv6_cidr_block_association_id": "",
+            "ipv6_ipam_pool_id": null,
+            "ipv6_native": false,
+            "ipv6_netmask_length": null,
+            "map_customer_owned_ip_on_launch": false,
+            "map_public_ip_on_launch": false,
+            "network_firewall_connectivity_type": "",
+            "outpost_arn": "",
+            "owner_id": "057637912366",
+            "private_dns_hostname_type_on_launch": "ip-name",
+            "region": "ap-northeast-2",
+            "tags": {
+              "Name": "tf-core-tfstate-subnet-private-a",
+              "Project": "tfstate"
+            },
+            "tags_all": {
+              "ManagedBy": "Terraform",
+              "Name": "tf-core-tfstate-subnet-private-a",
+              "Organization": "tf-core",
+              "Project": "tfstate"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-0658fa17db177cbe7"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "057637912366",
+            "id": "subnet-072012200e6b563bf",
+            "region": "ap-northeast-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6MTIwMDAwMDAwMDAwMH0sInNjaGVtYV92ZXJzaW9uIjoiMSJ9",
+          "dependencies": [
+            "module.network.aws_vpc.this"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.network",
+      "mode": "managed",
+      "type": "aws_subnet",
+      "name": "private_1",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:ap-northeast-2:057637912366:subnet/subnet-0b2dccb29533dcb6e",
+            "assign_ipv6_address_on_creation": false,
+            "availability_zone": "ap-northeast-2b",
+            "availability_zone_id": "apne2-az2",
+            "cidr_block": "10.0.102.0/24",
+            "customer_owned_ipv4_pool": "",
+            "enable_dns64": false,
+            "enable_lni_at_device_index": 0,
+            "enable_resource_name_dns_a_record_on_launch": false,
+            "enable_resource_name_dns_aaaa_record_on_launch": false,
+            "id": "subnet-0b2dccb29533dcb6e",
+            "ipv4_ipam_pool_id": null,
+            "ipv4_netmask_length": null,
+            "ipv6_cidr_block": "",
+            "ipv6_cidr_block_association_id": "",
+            "ipv6_ipam_pool_id": null,
+            "ipv6_native": false,
+            "ipv6_netmask_length": null,
+            "map_customer_owned_ip_on_launch": false,
+            "map_public_ip_on_launch": false,
+            "network_firewall_connectivity_type": "",
+            "outpost_arn": "",
+            "owner_id": "057637912366",
+            "private_dns_hostname_type_on_launch": "ip-name",
+            "region": "ap-northeast-2",
+            "tags": {
+              "Name": "tf-core-tfstate-subnet-private-b",
+              "Project": "tfstate"
+            },
+            "tags_all": {
+              "ManagedBy": "Terraform",
+              "Name": "tf-core-tfstate-subnet-private-b",
+              "Organization": "tf-core",
+              "Project": "tfstate"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-0658fa17db177cbe7"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "057637912366",
+            "id": "subnet-0b2dccb29533dcb6e",
+            "region": "ap-northeast-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6MTIwMDAwMDAwMDAwMH0sInNjaGVtYV92ZXJzaW9uIjoiMSJ9",
+          "dependencies": [
+            "module.network.aws_vpc.this"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.network",
+      "mode": "managed",
+      "type": "aws_subnet",
+      "name": "private_2",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:ap-northeast-2:057637912366:subnet/subnet-004d380127522585e",
+            "assign_ipv6_address_on_creation": false,
+            "availability_zone": "ap-northeast-2c",
+            "availability_zone_id": "apne2-az3",
+            "cidr_block": "10.0.103.0/24",
+            "customer_owned_ipv4_pool": "",
+            "enable_dns64": false,
+            "enable_lni_at_device_index": 0,
+            "enable_resource_name_dns_a_record_on_launch": false,
+            "enable_resource_name_dns_aaaa_record_on_launch": false,
+            "id": "subnet-004d380127522585e",
+            "ipv4_ipam_pool_id": null,
+            "ipv4_netmask_length": null,
+            "ipv6_cidr_block": "",
+            "ipv6_cidr_block_association_id": "",
+            "ipv6_ipam_pool_id": null,
+            "ipv6_native": false,
+            "ipv6_netmask_length": null,
+            "map_customer_owned_ip_on_launch": false,
+            "map_public_ip_on_launch": false,
+            "network_firewall_connectivity_type": "",
+            "outpost_arn": "",
+            "owner_id": "057637912366",
+            "private_dns_hostname_type_on_launch": "ip-name",
+            "region": "ap-northeast-2",
+            "tags": {
+              "Name": "tf-core-tfstate-subnet-private-c",
+              "Project": "tfstate"
+            },
+            "tags_all": {
+              "ManagedBy": "Terraform",
+              "Name": "tf-core-tfstate-subnet-private-c",
+              "Organization": "tf-core",
+              "Project": "tfstate"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-0658fa17db177cbe7"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "057637912366",
+            "id": "subnet-004d380127522585e",
+            "region": "ap-northeast-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6MTIwMDAwMDAwMDAwMH0sInNjaGVtYV92ZXJzaW9uIjoiMSJ9",
+          "dependencies": [
+            "module.network.aws_vpc.this"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.network",
+      "mode": "managed",
+      "type": "aws_subnet",
+      "name": "private_3",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:ap-northeast-2:057637912366:subnet/subnet-0c45c2db6bc322ddf",
+            "assign_ipv6_address_on_creation": false,
+            "availability_zone": "ap-northeast-2d",
+            "availability_zone_id": "apne2-az4",
+            "cidr_block": "10.0.104.0/24",
+            "customer_owned_ipv4_pool": "",
+            "enable_dns64": false,
+            "enable_lni_at_device_index": 0,
+            "enable_resource_name_dns_a_record_on_launch": false,
+            "enable_resource_name_dns_aaaa_record_on_launch": false,
+            "id": "subnet-0c45c2db6bc322ddf",
+            "ipv4_ipam_pool_id": null,
+            "ipv4_netmask_length": null,
+            "ipv6_cidr_block": "",
+            "ipv6_cidr_block_association_id": "",
+            "ipv6_ipam_pool_id": null,
+            "ipv6_native": false,
+            "ipv6_netmask_length": null,
+            "map_customer_owned_ip_on_launch": false,
+            "map_public_ip_on_launch": false,
+            "network_firewall_connectivity_type": "",
+            "outpost_arn": "",
+            "owner_id": "057637912366",
+            "private_dns_hostname_type_on_launch": "ip-name",
+            "region": "ap-northeast-2",
+            "tags": {
+              "Name": "tf-core-tfstate-subnet-private-d",
+              "Project": "tfstate"
+            },
+            "tags_all": {
+              "ManagedBy": "Terraform",
+              "Name": "tf-core-tfstate-subnet-private-d",
+              "Organization": "tf-core",
+              "Project": "tfstate"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-0658fa17db177cbe7"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "057637912366",
+            "id": "subnet-0c45c2db6bc322ddf",
+            "region": "ap-northeast-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6MTIwMDAwMDAwMDAwMH0sInNjaGVtYV92ZXJzaW9uIjoiMSJ9",
+          "dependencies": [
+            "module.network.aws_vpc.this"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.network",
+      "mode": "managed",
+      "type": "aws_subnet",
+      "name": "public_0",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:ap-northeast-2:057637912366:subnet/subnet-095b5ce2d0242458a",
+            "assign_ipv6_address_on_creation": false,
+            "availability_zone": "ap-northeast-2a",
+            "availability_zone_id": "apne2-az1",
+            "cidr_block": "10.0.1.0/24",
+            "customer_owned_ipv4_pool": "",
+            "enable_dns64": false,
+            "enable_lni_at_device_index": 0,
+            "enable_resource_name_dns_a_record_on_launch": false,
+            "enable_resource_name_dns_aaaa_record_on_launch": false,
+            "id": "subnet-095b5ce2d0242458a",
+            "ipv4_ipam_pool_id": null,
+            "ipv4_netmask_length": null,
+            "ipv6_cidr_block": "",
+            "ipv6_cidr_block_association_id": "",
+            "ipv6_ipam_pool_id": null,
+            "ipv6_native": false,
+            "ipv6_netmask_length": null,
+            "map_customer_owned_ip_on_launch": false,
+            "map_public_ip_on_launch": true,
+            "network_firewall_connectivity_type": "",
+            "outpost_arn": "",
+            "owner_id": "057637912366",
+            "private_dns_hostname_type_on_launch": "ip-name",
+            "region": "ap-northeast-2",
+            "tags": {
+              "Name": "tf-core-tfstate-subnet-public-a",
+              "Project": "tfstate"
+            },
+            "tags_all": {
+              "ManagedBy": "Terraform",
+              "Name": "tf-core-tfstate-subnet-public-a",
+              "Organization": "tf-core",
+              "Project": "tfstate"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-0658fa17db177cbe7"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "057637912366",
+            "id": "subnet-095b5ce2d0242458a",
+            "region": "ap-northeast-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6MTIwMDAwMDAwMDAwMH0sInNjaGVtYV92ZXJzaW9uIjoiMSJ9",
+          "dependencies": [
+            "module.network.aws_vpc.this"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.network",
+      "mode": "managed",
+      "type": "aws_subnet",
+      "name": "public_1",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:ap-northeast-2:057637912366:subnet/subnet-0b1466d9dac663e24",
+            "assign_ipv6_address_on_creation": false,
+            "availability_zone": "ap-northeast-2b",
+            "availability_zone_id": "apne2-az2",
+            "cidr_block": "10.0.2.0/24",
+            "customer_owned_ipv4_pool": "",
+            "enable_dns64": false,
+            "enable_lni_at_device_index": 0,
+            "enable_resource_name_dns_a_record_on_launch": false,
+            "enable_resource_name_dns_aaaa_record_on_launch": false,
+            "id": "subnet-0b1466d9dac663e24",
+            "ipv4_ipam_pool_id": null,
+            "ipv4_netmask_length": null,
+            "ipv6_cidr_block": "",
+            "ipv6_cidr_block_association_id": "",
+            "ipv6_ipam_pool_id": null,
+            "ipv6_native": false,
+            "ipv6_netmask_length": null,
+            "map_customer_owned_ip_on_launch": false,
+            "map_public_ip_on_launch": true,
+            "network_firewall_connectivity_type": "",
+            "outpost_arn": "",
+            "owner_id": "057637912366",
+            "private_dns_hostname_type_on_launch": "ip-name",
+            "region": "ap-northeast-2",
+            "tags": {
+              "Name": "tf-core-tfstate-subnet-public-b",
+              "Project": "tfstate"
+            },
+            "tags_all": {
+              "ManagedBy": "Terraform",
+              "Name": "tf-core-tfstate-subnet-public-b",
+              "Organization": "tf-core",
+              "Project": "tfstate"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-0658fa17db177cbe7"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "057637912366",
+            "id": "subnet-0b1466d9dac663e24",
+            "region": "ap-northeast-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6MTIwMDAwMDAwMDAwMH0sInNjaGVtYV92ZXJzaW9uIjoiMSJ9",
+          "dependencies": [
+            "module.network.aws_vpc.this"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.network",
+      "mode": "managed",
+      "type": "aws_vpc",
+      "name": "this",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:ap-northeast-2:057637912366:vpc/vpc-0658fa17db177cbe7",
+            "assign_generated_ipv6_cidr_block": false,
+            "cidr_block": "10.0.0.0/16",
+            "default_network_acl_id": "acl-0bc4e519f1bac6c20",
+            "default_route_table_id": "rtb-0105cbd8932bcac53",
+            "default_security_group_id": "sg-074df27efc2567a59",
+            "dhcp_options_id": "dopt-0703511e669a7a172",
+            "enable_dns_hostnames": true,
+            "enable_dns_support": true,
+            "enable_network_address_usage_metrics": false,
+            "id": "vpc-0658fa17db177cbe7",
+            "instance_tenancy": "default",
+            "ipv4_ipam_pool_id": null,
+            "ipv4_netmask_length": null,
+            "ipv6_association_id": "",
+            "ipv6_cidr_block": "",
+            "ipv6_cidr_block_network_border_group": "",
+            "ipv6_ipam_pool_id": "",
+            "ipv6_netmask_length": 0,
+            "main_route_table_id": "rtb-0105cbd8932bcac53",
+            "network_firewall_association": [],
+            "owner_id": "057637912366",
+            "region": "ap-northeast-2",
+            "tags": {
+              "Name": "tf-core-tfstate-vpc-main",
+              "Project": "tfstate"
+            },
+            "tags_all": {
+              "ManagedBy": "Terraform",
+              "Name": "tf-core-tfstate-vpc-main",
+              "Organization": "tf-core",
+              "Project": "tfstate"
+            }
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "057637912366",
+            "id": "vpc-0658fa17db177cbe7",
+            "region": "ap-northeast-2"
+          },
+          "private": "eyJzY2hlbWFfdmVyc2lvbiI6IjEifQ=="
+        }
+      ]
+    },
+    {
+      "module": "module.platform",
+      "mode": "managed",
+      "type": "aws_db_instance",
+      "name": "this",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 2,
+          "attributes": {
+            "address": "tf-core-tfstate-db-app.czi8usg2knvo.ap-northeast-2.rds.amazonaws.com",
+            "allocated_storage": 20,
+            "allow_major_version_upgrade": null,
+            "apply_immediately": false,
+            "arn": "arn:aws:rds:ap-northeast-2:057637912366:db:tf-core-tfstate-db-app",
+            "auto_minor_version_upgrade": true,
+            "availability_zone": "ap-northeast-2d",
+            "backup_retention_period": 0,
+            "backup_target": "region",
+            "backup_window": "16:27-16:57",
+            "blue_green_update": [],
+            "ca_cert_identifier": "rds-ca-rsa2048-g1",
+            "character_set_name": "",
+            "copy_tags_to_snapshot": false,
+            "custom_iam_instance_profile": "",
+            "customer_owned_ip_enabled": false,
+            "database_insights_mode": "standard",
+            "db_name": "gallery",
+            "db_subnet_group_name": "tf-core-tfstate-dbsubnet-app",
+            "dedicated_log_volume": false,
+            "delete_automated_backups": true,
+            "deletion_protection": false,
+            "domain": "",
+            "domain_auth_secret_arn": "",
+            "domain_dns_ips": [],
+            "domain_fqdn": "",
+            "domain_iam_role_name": "",
+            "domain_ou": "",
+            "enabled_cloudwatch_logs_exports": [],
+            "endpoint": "tf-core-tfstate-db-app.czi8usg2knvo.ap-northeast-2.rds.amazonaws.com:3306",
+            "engine": "mariadb",
+            "engine_lifecycle_support": "",
+            "engine_version": "11.4",
+            "engine_version_actual": "11.4.13",
+            "final_snapshot_identifier": null,
+            "hosted_zone_id": "ZLA2NUCOLGUUR",
+            "iam_database_authentication_enabled": false,
+            "id": "db-5WTGLGMKU6MOI3RAECZ6LUK3DM",
+            "identifier": "tf-core-tfstate-db-app",
+            "identifier_prefix": "",
+            "instance_class": "db.t4g.micro",
+            "iops": 3000,
+            "kms_key_id": "",
+            "latest_restorable_time": "",
+            "license_model": "general-public-license",
+            "listener_endpoint": [],
+            "maintenance_window": "sun:14:34-sun:15:04",
+            "manage_master_user_password": null,
+            "master_user_secret": [],
+            "master_user_secret_kms_key_id": null,
+            "max_allocated_storage": 0,
+            "monitoring_interval": 0,
+            "monitoring_role_arn": "",
+            "multi_az": false,
+            "multi_tenant": false,
+            "nchar_character_set_name": "",
+            "network_type": "IPV4",
+            "option_group_name": "default:mariadb-11-4",
+            "parameter_group_name": "default.mariadb11.4",
+            "password": "12345678",
+            "password_wo": null,
+            "password_wo_version": null,
+            "performance_insights_enabled": false,
+            "performance_insights_kms_key_id": "",
+            "performance_insights_retention_period": 0,
+            "port": 3306,
+            "publicly_accessible": false,
+            "region": "ap-northeast-2",
+            "replica_mode": "",
+            "replicas": [],
+            "replicate_source_db": "",
+            "replicate_source_db_cluster": null,
+            "resource_id": "db-5WTGLGMKU6MOI3RAECZ6LUK3DM",
+            "restore_to_point_in_time": [],
+            "s3_import": [],
+            "skip_final_snapshot": true,
+            "snapshot_identifier": null,
+            "status": "available",
+            "storage_encrypted": false,
+            "storage_throughput": 125,
+            "storage_type": "gp3",
+            "tags": {
+              "Name": "tf-core-tfstate-db-app",
+              "Project": "tfstate"
+            },
+            "tags_all": {
+              "ManagedBy": "Terraform",
+              "Name": "tf-core-tfstate-db-app",
+              "Organization": "tf-core",
+              "Project": "tfstate"
+            },
+            "timeouts": null,
+            "timezone": "",
+            "upgrade_rollout_order": "second",
+            "upgrade_storage_config": null,
+            "username": "gallery",
+            "vpc_security_group_ids": [
+              "sg-0dcaa92f170d99715"
+            ],
+            "warning_event_categories": null
+          },
+          "sensitive_attributes": [
+            [
+              {
+                "type": "get_attr",
+                "value": "password"
+              }
+            ],
+            [
+              {
+                "type": "get_attr",
+                "value": "password_wo"
+              }
+            ]
+          ],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "057637912366",
+            "identifier": "tf-core-tfstate-db-app",
+            "region": "ap-northeast-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAwLCJkZWxldGUiOjM2MDAwMDAwMDAwMDAsInVwZGF0ZSI6NDgwMDAwMDAwMDAwMH0sInNjaGVtYV92ZXJzaW9uIjoiMiJ9",
+          "dependencies": [
+            "module.network.aws_subnet.private_0",
+            "module.network.aws_subnet.private_1",
+            "module.network.aws_subnet.private_2",
+            "module.network.aws_subnet.private_3",
+            "module.network.aws_subnet.public_0",
+            "module.network.aws_subnet.public_1",
+            "module.network.aws_vpc.this",
+            "module.platform.aws_db_subnet_group.this",
+            "module.platform.aws_security_group.db_app"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.platform",
+      "mode": "managed",
+      "type": "aws_db_subnet_group",
+      "name": "this",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:rds:ap-northeast-2:057637912366:subgrp:tf-core-tfstate-dbsubnet-app",
+            "description": "Managed by Terraform",
+            "id": "tf-core-tfstate-dbsubnet-app",
+            "name": "tf-core-tfstate-dbsubnet-app",
+            "name_prefix": "",
+            "region": "ap-northeast-2",
+            "subnet_ids": [
+              "subnet-004d380127522585e",
+              "subnet-0c45c2db6bc322ddf"
+            ],
+            "supported_network_types": [
+              "IPV4"
+            ],
+            "tags": {
+              "Name": "tf-core-tfstate-dbsubnet-app",
+              "Project": "tfstate"
+            },
+            "tags_all": {
+              "ManagedBy": "Terraform",
+              "Name": "tf-core-tfstate-dbsubnet-app",
+              "Organization": "tf-core",
+              "Project": "tfstate"
+            },
+            "vpc_id": "vpc-0658fa17db177cbe7"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "057637912366",
+            "name": "tf-core-tfstate-dbsubnet-app",
+            "region": "ap-northeast-2"
+          },
+          "private": "bnVsbA==",
+          "dependencies": [
+            "module.network.aws_subnet.private_0",
+            "module.network.aws_subnet.private_1",
+            "module.network.aws_subnet.private_2",
+            "module.network.aws_subnet.private_3",
+            "module.network.aws_subnet.public_0",
+            "module.network.aws_subnet.public_1",
+            "module.network.aws_vpc.this"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.platform",
+      "mode": "managed",
+      "type": "aws_iam_policy",
+      "name": "gallery_kdt12",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:iam::057637912366:policy/tf-core-gallery-iampolicy-s3bucket-readwrite",
+            "attachment_count": 0,
+            "delay_after_policy_creation_in_ms": null,
+            "description": "",
+            "id": "arn:aws:iam::057637912366:policy/tf-core-gallery-iampolicy-s3bucket-readwrite",
+            "name": "tf-core-gallery-iampolicy-s3bucket-readwrite",
+            "name_prefix": "",
+            "path": "/",
+            "policy": "{\"Statement\":[{\"Action\":[\"s3:ListBucket\"],\"Effect\":\"Allow\",\"Resource\":[\"arn:aws:s3:::tf-core-gallery-bespin-kdt12\"]},{\"Action\":[\"s3:GetObject\",\"s3:PutObject\",\"s3:DeleteObject\"],\"Effect\":\"Allow\",\"Resource\":[\"arn:aws:s3:::tf-core-gallery-bespin-kdt12/*\"]}],\"Version\":\"2012-10-17\"}",
+            "policy_id": "ANPAQ2234X4XLKWCWVJYO",
+            "tags": null,
+            "tags_all": {
+              "ManagedBy": "Terraform",
+              "Organization": "tf-core",
+              "Project": "gallery"
+            }
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "arn": "arn:aws:iam::057637912366:policy/tf-core-gallery-iampolicy-s3bucket-readwrite"
+          },
+          "private": "bnVsbA=="
+        }
+      ]
+    },
+    {
+      "module": "module.platform",
+      "mode": "managed",
+      "type": "aws_s3_bucket",
+      "name": "gallery_kdt12",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "acceleration_status": "",
+            "acl": null,
+            "arn": "arn:aws:s3:::tf-core-gallery-bespin-kdt12",
+            "bucket": "tf-core-gallery-bespin-kdt12",
+            "bucket_domain_name": "tf-core-gallery-bespin-kdt12.s3.amazonaws.com",
+            "bucket_namespace": "global",
+            "bucket_prefix": "",
+            "bucket_region": "ap-northeast-2",
+            "bucket_regional_domain_name": "tf-core-gallery-bespin-kdt12.s3.ap-northeast-2.amazonaws.com",
+            "cors_rule": [],
+            "force_destroy": true,
+            "grant": [
+              {
+                "id": "f476c04b214d2501ad29566f00660cc855982965dccedf3db7e11001114017ed",
+                "permissions": [
+                  "FULL_CONTROL"
+                ],
+                "type": "CanonicalUser",
+                "uri": ""
+              }
+            ],
+            "hosted_zone_id": "Z3W03O7B5YMIYP",
+            "id": "tf-core-gallery-bespin-kdt12",
+            "lifecycle_rule": [],
+            "logging": [],
+            "object_lock_configuration": [],
+            "object_lock_enabled": false,
+            "policy": "",
+            "region": "ap-northeast-2",
+            "replication_configuration": [],
+            "request_payer": "BucketOwner",
+            "server_side_encryption_configuration": [
+              {
+                "rule": [
+                  {
+                    "apply_server_side_encryption_by_default": [
+                      {
+                        "kms_master_key_id": "",
+                        "sse_algorithm": "AES256"
+                      }
+                    ],
+                    "bucket_key_enabled": false
+                  }
+                ]
+              }
+            ],
+            "tags": {
+              "Name": "tf-core-gallery-s3bucket-gallery_kdt12"
+            },
+            "tags_all": {
+              "ManagedBy": "Terraform",
+              "Name": "tf-core-gallery-s3bucket-gallery_kdt12",
+              "Organization": "tf-core",
+              "Project": "gallery"
+            },
+            "timeouts": null,
+            "versioning": [
+              {
+                "enabled": false,
+                "mfa_delete": false
+              }
+            ],
+            "website": [],
+            "website_domain": null,
+            "website_endpoint": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "057637912366",
+            "bucket": "tf-core-gallery-bespin-kdt12",
+            "region": "ap-northeast-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxMjAwMDAwMDAwMDAwLCJkZWxldGUiOjM2MDAwMDAwMDAwMDAsInJlYWQiOjEyMDAwMDAwMDAwMDAsInVwZGF0ZSI6MTIwMDAwMDAwMDAwMH19"
+        }
+      ]
+    },
+    {
+      "module": "module.platform",
+      "mode": "managed",
+      "type": "aws_s3_bucket_policy",
+      "name": "gallery_kdt12",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "bucket": "tf-core-gallery-bespin-kdt12",
+            "id": "tf-core-gallery-bespin-kdt12",
+            "policy": "{\"Statement\":[{\"Action\":[\"s3:GetObject\"],\"Effect\":\"Allow\",\"Principal\":\"*\",\"Resource\":[\"arn:aws:s3:::tf-core-gallery-bespin-kdt12/images/*\"],\"Sid\":\"PublicReadImages\"}],\"Version\":\"2012-10-17\"}",
+            "region": "ap-northeast-2"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "057637912366",
+            "bucket": "tf-core-gallery-bespin-kdt12",
+            "region": "ap-northeast-2"
+          },
+          "private": "bnVsbA==",
+          "dependencies": [
+            "module.platform.aws_s3_bucket.gallery_kdt12",
+            "module.platform.aws_s3_bucket_public_access_block.gallery_kdt12"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.platform",
+      "mode": "managed",
+      "type": "aws_s3_bucket_public_access_block",
+      "name": "gallery_kdt12",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "block_public_acls": false,
+            "block_public_policy": false,
+            "bucket": "tf-core-gallery-bespin-kdt12",
+            "id": "tf-core-gallery-bespin-kdt12",
+            "ignore_public_acls": false,
+            "region": "ap-northeast-2",
+            "restrict_public_buckets": false,
+            "skip_destroy": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "057637912366",
+            "bucket": "tf-core-gallery-bespin-kdt12",
+            "region": "ap-northeast-2"
+          },
+          "private": "bnVsbA==",
+          "dependencies": [
+            "module.platform.aws_s3_bucket.gallery_kdt12"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.platform",
+      "mode": "managed",
+      "type": "aws_security_group",
+      "name": "db_app",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:ap-northeast-2:057637912366:security-group/sg-0dcaa92f170d99715",
+            "description": "Managed by Terraform",
+            "egress": [
+              {
+                "cidr_blocks": [
+                  "0.0.0.0/0"
+                ],
+                "description": "",
+                "from_port": 0,
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "protocol": "-1",
+                "security_groups": [],
+                "self": false,
+                "to_port": 0
+              }
+            ],
+            "id": "sg-0dcaa92f170d99715",
+            "ingress": [
+              {
+                "cidr_blocks": [
+                  "10.0.101.0/24",
+                  "10.0.102.0/24"
+                ],
+                "description": "",
+                "from_port": 3306,
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "protocol": "tcp",
+                "security_groups": [],
+                "self": false,
+                "to_port": 3306
+              }
+            ],
+            "name": "tf-core-tfstate-sg-db-app",
+            "name_prefix": "",
+            "owner_id": "057637912366",
+            "region": "ap-northeast-2",
+            "revoke_rules_on_delete": false,
+            "tags": {
+              "Name": "tf-core-tfstate-sg-db-app",
+              "Project": "tfstate"
+            },
+            "tags_all": {
+              "ManagedBy": "Terraform",
+              "Name": "tf-core-tfstate-sg-db-app",
+              "Organization": "tf-core",
+              "Project": "tfstate"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-0658fa17db177cbe7"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "057637912366",
+            "id": "sg-0dcaa92f170d99715",
+            "region": "ap-northeast-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6OTAwMDAwMDAwMDAwfSwic2NoZW1hX3ZlcnNpb24iOiIxIn0=",
+          "dependencies": [
+            "module.network.aws_subnet.private_0",
+            "module.network.aws_subnet.private_1",
+            "module.network.aws_subnet.private_2",
+            "module.network.aws_subnet.private_3",
+            "module.network.aws_subnet.public_0",
+            "module.network.aws_subnet.public_1",
+            "module.network.aws_vpc.this"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.workload",
+      "mode": "data",
+      "type": "aws_ami",
+      "name": "amazon_linux",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "allow_unsafe_filter": null,
+            "architecture": "x86_64",
+            "arn": "arn:aws:ec2:ap-northeast-2::image/ami-03733cbabccf09415",
+            "block_device_mappings": [
+              {
+                "device_name": "/dev/xvda",
+                "ebs": {
+                  "delete_on_termination": "true",
+                  "encrypted": "false",
+                  "iops": "3000",
+                  "snapshot_id": "snap-03494909fa18a7069",
+                  "throughput": "125",
+                  "volume_initialization_rate": "0",
+                  "volume_size": "8",
+                  "volume_type": "gp3"
+                },
+                "no_device": "",
+                "virtual_name": ""
+              }
+            ],
+            "boot_mode": "uefi-preferred",
+            "creation_date": "2026-11-27T05:22:35.000Z",
+            "deprecation_time": "2027-02-25T05:24:00.000Z",
+            "description": "Amazon Linux 2023 AMI 2023.12.20261127.0 x86_64 HVM kernel-6.1",
+            "ena_support": true,
+            "executable_users": null,
+            "filter": [
+              {
+                "name": "name",
+                "values": [
+                  "al2023-ami-2023.*-x86_64"
+                ]
+              }
+            ],
+            "hypervisor": "xen",
+            "id": "ami-03733cbabccf09415",
+            "image_id": "ami-03733cbabccf09415",
+            "image_location": "amazon/al2023-ami-2023.12.20261127.0-kernel-6.1-x86_64",
+            "image_owner_alias": "amazon",
+            "image_type": "machine",
+            "imds_support": "v2.0",
+            "include_deprecated": false,
+            "kernel_id": "",
+            "last_launched_time": "",
+            "most_recent": true,
+            "name": "al2023-ami-2023.12.20261127.0-kernel-6.1-x86_64",
+            "name_regex": null,
+            "owner_id": "137112412989",
+            "owners": [
+              "amazon"
+            ],
+            "platform": "",
+            "platform_details": "Linux/UNIX",
+            "product_codes": [],
+            "public": true,
+            "ramdisk_id": "",
+            "region": "ap-northeast-2",
+            "root_device_name": "/dev/xvda",
+            "root_device_type": "ebs",
+            "root_snapshot_id": "snap-03494909fa18a7069",
+            "sriov_net_support": "simple",
+            "state": "available",
+            "state_reason": {
+              "code": "UNSET",
+              "message": "UNSET"
+            },
+            "tags": {},
+            "timeouts": null,
+            "tpm_support": "",
+            "uefi_data": null,
+            "usage_operation": "RunInstances",
+            "virtualization_type": "hvm"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0
+        }
+      ]
+    },
+    {
+      "module": "module.workload",
+      "mode": "data",
+      "type": "aws_iam_policy",
+      "name": "ssm_instance_core",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore",
+            "attachment_count": 2,
+            "description": "The policy for Amazon EC2 Role to enable AWS Systems Manager service core functionality.",
+            "id": "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore",
+            "name": "AmazonSSMManagedInstanceCore",
+            "path": "/",
+            "path_prefix": null,
+            "policy": "{\"Statement\":[{\"Action\":[\"ssm:DescribeAssociation\",\"ssm:GetDeployablePatchSnapshotForInstance\",\"ssm:GetDocument\",\"ssm:DescribeDocument\",\"ssm:GetManifest\",\"ssm:GetParameter\",\"ssm:GetParameters\",\"ssm:ListAssociations\",\"ssm:ListInstanceAssociations\",\"ssm:PutInventory\",\"ssm:PutComplianceItems\",\"ssm:PutConfigurePackageResult\",\"ssm:UpdateAssociationStatus\",\"ssm:UpdateInstanceAssociationStatus\",\"ssm:UpdateInstanceInformation\"],\"Effect\":\"Allow\",\"Resource\":\"*\"},{\"Action\":[\"ssmmessages:CreateControlChannel\",\"ssmmessages:CreateDataChannel\",\"ssmmessages:OpenControlChannel\",\"ssmmessages:OpenDataChannel\"],\"Effect\":\"Allow\",\"Resource\":\"*\"},{\"Action\":[\"ec2messages:AcknowledgeMessage\",\"ec2messages:DeleteMessage\",\"ec2messages:FailMessage\",\"ec2messages:GetEndpoint\",\"ec2messages:GetMessages\",\"ec2messages:SendReply\"],\"Effect\":\"Allow\",\"Resource\":\"*\"}],\"Version\":\"2012-10-17\"}",
+            "policy_id": "ANPAIXSHM2BNB2D3AXXRU",
+            "tags": {}
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0
+        }
+      ]
+    },
+    {
+      "module": "module.workload",
+      "mode": "data",
+      "type": "aws_iam_policy_document",
+      "name": "ec2_assume_role",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "2851119427",
+            "json": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Effect\": \"Allow\",\n      \"Action\": \"sts:AssumeRole\",\n      \"Principal\": {\n        \"Service\": \"ec2.amazonaws.com\"\n      }\n    }\n  ]\n}",
+            "minified_json": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Action\":\"sts:AssumeRole\",\"Principal\":{\"Service\":\"ec2.amazonaws.com\"}}]}",
+            "override_json": null,
+            "override_policy_documents": null,
+            "policy_id": null,
+            "source_json": null,
+            "source_policy_documents": null,
+            "statement": [
+              {
+                "actions": [
+                  "sts:AssumeRole"
+                ],
+                "condition": [],
+                "effect": "Allow",
+                "not_actions": [],
+                "not_principals": [],
+                "not_resources": [],
+                "principals": [
+                  {
+                    "identifiers": [
+                      "ec2.amazonaws.com"
+                    ],
+                    "type": "Service"
+                  }
+                ],
+                "resources": [],
+                "sid": ""
+              }
+            ],
+            "version": "2012-10-17"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0
+        }
+      ]
+    },
+    {
+      "module": "module.workload",
+      "mode": "managed",
+      "type": "aws_iam_instance_profile",
+      "name": "this",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:iam::057637912366:instance-profile/tf-core-gallery-iamprofile-instance",
+            "create_date": "2026-12-03T06:51:19Z",
+            "id": "tf-core-gallery-iamprofile-instance",
+            "name": "tf-core-gallery-iamprofile-instance",
+            "name_prefix": "",
+            "path": "/",
+            "role": "tf-core-gallery-iamrole-instance",
+            "tags": {
+              "Name": "tf-core-gallery-iamprofile-instance"
+            },
+            "tags_all": {
+              "ManagedBy": "Terraform",
+              "Name": "tf-core-gallery-iamprofile-instance",
+              "Organization": "tf-core",
+              "Project": "gallery"
+            },
+            "unique_id": "AIPAQ2234X4XJ4QMKG7M7"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "057637912366",
+            "name": "tf-core-gallery-iamprofile-instance"
+          },
+          "private": "bnVsbA==",
+          "dependencies": [
+            "module.platform.aws_iam_policy.gallery_kdt12",
+            "module.platform.aws_s3_bucket.gallery_kdt12",
+            "module.workload.aws_iam_role.this",
+            "module.workload.data.aws_iam_policy.ssm_instance_core",
+            "module.workload.data.aws_iam_policy_document.ec2_assume_role"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.workload",
+      "mode": "managed",
+      "type": "aws_iam_role",
+      "name": "this",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:iam::057637912366:role/tf-core-gallery-iamrole-instance",
+            "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"ec2.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}",
+            "create_date": "2026-12-03T06:51:18Z",
+            "description": "",
+            "force_detach_policies": false,
+            "id": "tf-core-gallery-iamrole-instance",
+            "inline_policy": [],
+            "managed_policy_arns": [],
+            "max_session_duration": 3600,
+            "name": "tf-core-gallery-iamrole-instance",
+            "name_prefix": "",
+            "path": "/",
+            "permissions_boundary": "",
+            "tags": {
+              "Name": "tf-core-gallery-iamrole-instance"
+            },
+            "tags_all": {
+              "ManagedBy": "Terraform",
+              "Name": "tf-core-gallery-iamrole-instance",
+              "Organization": "tf-core",
+              "Project": "gallery"
+            },
+            "unique_id": "AROAQ2234X4XMGRRHMID3"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "057637912366",
+            "name": "tf-core-gallery-iamrole-instance"
+          },
+          "private": "bnVsbA==",
+          "dependencies": [
+            "module.platform.aws_iam_policy.gallery_kdt12",
+            "module.platform.aws_s3_bucket.gallery_kdt12",
+            "module.workload.data.aws_iam_policy.ssm_instance_core",
+            "module.workload.data.aws_iam_policy_document.ec2_assume_role"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.workload",
+      "mode": "managed",
+      "type": "aws_iam_role_policy_attachment",
+      "name": "this",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "index_key": 0,
+          "schema_version": 0,
+          "attributes": {
+            "id": "tf-core-gallery-iamrole-instance/arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore",
+            "policy_arn": "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore",
+            "role": "tf-core-gallery-iamrole-instance"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "057637912366",
+            "policy_arn": "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore",
+            "role": "tf-core-gallery-iamrole-instance"
+          },
+          "private": "bnVsbA==",
+          "dependencies": [
+            "module.platform.aws_iam_policy.gallery_kdt12",
+            "module.platform.aws_s3_bucket.gallery_kdt12",
+            "module.workload.aws_iam_role.this",
+            "module.workload.data.aws_iam_policy.ssm_instance_core",
+            "module.workload.data.aws_iam_policy_document.ec2_assume_role"
+          ]
+        },
+        {
+          "index_key": 1,
+          "schema_version": 0,
+          "attributes": {
+            "id": "tf-core-gallery-iamrole-instance/arn:aws:iam::057637912366:policy/tf-core-gallery-iampolicy-s3bucket-readwrite",
+            "policy_arn": "arn:aws:iam::057637912366:policy/tf-core-gallery-iampolicy-s3bucket-readwrite",
+            "role": "tf-core-gallery-iamrole-instance"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "057637912366",
+            "policy_arn": "arn:aws:iam::057637912366:policy/tf-core-gallery-iampolicy-s3bucket-readwrite",
+            "role": "tf-core-gallery-iamrole-instance"
+          },
+          "private": "bnVsbA==",
+          "dependencies": [
+            "module.platform.aws_iam_policy.gallery_kdt12",
+            "module.platform.aws_s3_bucket.gallery_kdt12",
+            "module.workload.aws_iam_role.this",
+            "module.workload.data.aws_iam_policy.ssm_instance_core",
+            "module.workload.data.aws_iam_policy_document.ec2_assume_role"
+          ]
+        }
+      ]
+    }
+  ],
+  "check_results": [
+    {
+      "object_kind": "var",
+      "config_addr": "var.infra_db_password",
+      "status": "pass",
+      "objects": [
+        {
+          "object_addr": "var.infra_db_password",
+          "status": "pass"
+        }
+      ]
+    }
+  ]
+}
