@@ -1,5 +1,5 @@
 resource "aws_db_subnet_group" "this" {
-  name       = "${local.namespace}-dbsubnet-${local.db.name}"
+  name       = "tf-core-tfstate-dbsubnet-${local.db.name}"
   subnet_ids = local.db.subnet_ids
 
   tags = {
@@ -8,7 +8,7 @@ resource "aws_db_subnet_group" "this" {
 }
 
 resource "aws_security_group" "db_app" {
-  name = "${local.namespace}-sg-db-${local.db.name}"
+  name = "tf-core-tfstate-sg-db-${local.db.name}"
 
   vpc_id = local.vpc_id
 
@@ -32,7 +32,7 @@ resource "aws_security_group" "db_app" {
 }
 
 resource "aws_db_instance" "this" {
-  identifier = "${local.namespace}-db-${local.db.name}"
+  identifier = "tf-core-tfstate-db-${local.db.name}"
 
   engine            = local.db.engine
   engine_version    = local.db.engine_version
