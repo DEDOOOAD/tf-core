@@ -4,5 +4,5 @@ locals {
 
   namespace = "${local.org}-${local.project}"
 
-  message = "Hello Git action from ${local.namespace}"
+  message = "Hello Github workflow from ${local.namespace}"
 }
