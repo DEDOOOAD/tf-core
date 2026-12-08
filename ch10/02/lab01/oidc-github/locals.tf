@@ -4,8 +4,8 @@ locals {
   namespace = "${local.org}-${local.project}"
 
   github = {
-    owner    = "kickscar-devops"
-    owner_id = "266478071"
+    owner    = "DEDOOOAD"
+    owner_id = "67775466"
   }
 
   iamoidcp = {
