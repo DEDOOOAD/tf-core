@@ -12,7 +12,7 @@ locals {
     versioning_configuration = {
       status = "Enabled"
     }
-    
+
     public_access_block = {
       block_public_acls       = true
       block_public_policy     = true

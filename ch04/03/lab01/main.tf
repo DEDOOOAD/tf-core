@@ -4,9 +4,9 @@ resource "aws_s3_bucket" "this" {
   lifecycle {
     prevent_destroy = true
   }
-  
+
   tags = {
-    Name = "${local.namespace}-s3bucket-${local.s3bucket.name}"
+    Name        = "${local.namespace}-s3bucket-${local.s3bucket.name}"
     Environment = "Dev"
   }
 }

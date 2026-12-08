@@ -3,7 +3,7 @@ terraform {
 
   required_providers {
     aws = {
-      source  = "hashicorp/aws"
+      source = "hashicorp/aws"
       # version = "~> 6.0"
       version = "> 6.0, < 7.0"
       # version = "= 6.0"
@@ -18,8 +18,8 @@ provider "aws" {
   default_tags {
     tags = {
       Organization = local.org
-      Project = local.project
-      Managed = "Terraform"
+      Project      = local.project
+      Managed      = "Terraform"
     }
   }
 }

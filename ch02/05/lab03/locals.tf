@@ -17,7 +17,7 @@ locals {
     db_name  = "gallery"
     username = "gallery"
     password = var.db_password
-    port        = 3306
+    port     = 3306
 
     subnet_ids          = data.aws_subnets.default.ids
     publicly_accessible = false

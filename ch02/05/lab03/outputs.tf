@@ -18,5 +18,5 @@ output "sg" {
 output "jdbc_url" {
   value = {
     url = "jdbc:${local.db.engine}://${aws_db_instance.this.address}:${aws_db_instance.this.port}/${aws_db_instance.this.db_name}"
-  }  
+  }
 }

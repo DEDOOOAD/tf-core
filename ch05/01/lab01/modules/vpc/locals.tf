@@ -4,5 +4,5 @@ locals {
   vpc = {
     name = "vpc"
   }
-  
+
 }

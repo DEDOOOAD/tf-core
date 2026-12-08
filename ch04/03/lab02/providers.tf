@@ -10,13 +10,13 @@ terraform {
 
     }
   }
-  
+
   backend "s3" {
-      bucket       = "tf-core-lab01-lhs-this-bucket"
-      key          = "04.03/lab02/terraform.tfstate"
-      region       = "ap-northeast-2"
-      encrypt      = true
-      use_lockfile = true
+    bucket       = "tf-core-lab01-lhs-this-bucket"
+    key          = "04.03/lab02/terraform.tfstate"
+    region       = "ap-northeast-2"
+    encrypt      = true
+    use_lockfile = true
   }
 }
 

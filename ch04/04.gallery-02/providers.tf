@@ -12,7 +12,7 @@ terraform {
   }
 
   backend "s3" {
-    bucket       = "tf-core-lab01-lhs-this-bucket"
+    bucket       = "tf-core-tfstate-kdt12"
     key          = "04.04/gallery-02/terraform.tfstate"
     region       = "ap-northeast-2"
     encrypt      = true

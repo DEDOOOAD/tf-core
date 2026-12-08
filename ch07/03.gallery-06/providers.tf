@@ -9,7 +9,7 @@ terraform {
   }
 
   backend "s3" {
-    bucket       = "tf-core-tfstate-kdt12"
+    bucket = "tf-core-tfstate-kdt12"
     # key는 backend-config 로 주입
     # key          = "gallery/terraform.tfstate"
     region       = "ap-northeast-2"

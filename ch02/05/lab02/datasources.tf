@@ -15,7 +15,7 @@ data "aws_ami" "amazon_linux" {
   owners = ["amazon"]
 
   filter {
-    name   = "name"                                   # 이거 왜 name으로 하면 정상이고, this나 다른 이름으로 아무거나 쓰면왜 안됨?
+    name   = "name" # 이거 왜 name으로 하면 정상이고, this나 다른 이름으로 아무거나 쓰면왜 안됨?
     values = ["al2023-ami-2023.*-x86_64"]
   }
 }

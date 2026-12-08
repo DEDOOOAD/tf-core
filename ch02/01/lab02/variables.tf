@@ -14,6 +14,6 @@ variable "associate_public_ip_address" {
 }
 
 variable "cidr_blocks" {
-  type = list(string)
-  default = [ "10.10.0.0/16", "10.0.0.0/16" ]
+  type    = list(string)
+  default = ["10.10.0.0/16", "10.0.0.0/16"]
 }
