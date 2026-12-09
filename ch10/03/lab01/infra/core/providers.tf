@@ -9,8 +9,8 @@ terraform {
   }
 
   backend "s3" {
-    bucket       = "tf-core-tfstate-bespin-6"
-    key          = "oidc/terraform.tfstate"
+    bucket       = "tf-core-tfstate-kdt12"
+    key          = "10.03/lab01/infra/terraform.tfstate"
     region       = "ap-northeast-2"
     encrypt      = true
     use_lockfile = true
